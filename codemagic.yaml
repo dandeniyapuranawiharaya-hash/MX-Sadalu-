@@ -1,0 +1,17 @@
+workflows:
+  android-debug:
+    name: Sadalu Media Player APK
+    max_build_duration: 60
+    environment:
+      java: 17
+    scripts:
+      - name: Prepare Android project
+        script: |
+          chmod +x prepare_project.sh
+          ./prepare_project.sh
+      - name: Build debug APK
+        script: |
+          gradle --version
+          gradle clean assembleDebug --stacktrace --warning-mode all
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
